@@ -1,8 +1,10 @@
 """Creation of the trial lists and Expyriment stimuli."""
 
 import csv
+from fractions import Fraction
+from itertools import combinations
 
-from config import CSV_FILE
+from config import CSV_FILE, DIFFERENT, EQUIVALENT, IDENTICAL
 
 
 def load_fraction_images():
@@ -22,3 +24,23 @@ def load_fraction_images():
             images.setdefault(fraction, []).append(image)
 
     return images
+
+
+def make_pair_pools(fractions):
+    """Create the three possible groups of fraction pairs."""
+
+    identical = [(fraction, fraction) for fraction in fractions]
+    equivalent = []
+    different = []
+
+    for fraction_1, fraction_2 in combinations(fractions, 2):
+        if Fraction(*fraction_1) == Fraction(*fraction_2):
+            equivalent.append((fraction_1, fraction_2))
+        else:
+            different.append((fraction_1, fraction_2))
+
+    return {
+        IDENTICAL: identical,
+        EQUIVALENT: equivalent,
+        DIFFERENT: different,
+    }
