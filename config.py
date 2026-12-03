@@ -13,6 +13,38 @@ EXPERIMENT_VERSION = 1
 DEVELOP_MODE = False
 
 
+# Blocks
+IDENTICAL = "identical"
+EQUIVALENT = "equivalent"
+DIFFERENT = "different"
+
+SAME = "same"
+DIFFERENT_RESPONSE = "different"
+
+BLOCKS = [
+    {
+        "name": "literal_identity",
+        "counts": {IDENTICAL: 140, EQUIVALENT: 70, DIFFERENT: 70},
+        "same_types": [IDENTICAL],
+        "instructions": (
+            "Dans ce bloc, repondez SAME seulement si les deux fractions ont "
+            "le meme numerateur et le meme denominateur.\n\n"
+            "Les fractions equivalentes comptent comme DIFFERENT."
+        ),
+    },
+    {
+        "name": "numerical_equivalence",
+        "counts": {IDENTICAL: 70, EQUIVALENT: 70, DIFFERENT: 140},
+        "same_types": [IDENTICAL, EQUIVALENT],
+        "instructions": (
+            "Dans ce bloc, repondez SAME si les fractions sont identiques "
+            "ou equivalentes.\n\n"
+            "Repondez DIFFERENT seulement si leurs valeurs sont differentes."
+        ),
+    },
+]
+
+
 # Settings used by generate_fraction_images.py
 IMAGE_SIZE = 250
 DPI = 100
