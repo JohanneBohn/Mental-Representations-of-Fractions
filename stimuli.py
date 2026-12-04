@@ -6,13 +6,17 @@ from fractions import Fraction
 from itertools import combinations
 
 from config import (
+    BLACK,
     BLOCKS,
     CSV_FILE,
     DIFFERENT,
     DIFFERENT_RESPONSE,
     EQUIVALENT,
+    FRACTION_X,
     IDENTICAL,
+    IMAGE_SIZE,
     SAME,
+    WHITE,
 )
 
 
@@ -158,3 +162,42 @@ def build_blocks(rng):
         )
 
     return blocks
+
+
+def init_stimuli(xpy):
+    """Create the stimuli that are reused during the whole experiment."""
+
+    fixation = xpy.stimuli.FixCross(
+        size=(30, 30), line_width=4, colour=BLACK
+    )
+    blank = xpy.stimuli.BlankScreen(colour=WHITE)
+    fixation.preload()
+    blank.preload()
+
+    return {"fixation": fixation, "blank": blank}
+
+
+def make_trial_stimuli(xpy, trial, experiment_version):
+    """Create and preload the image stimulus or stimuli for one trial."""
+
+    if experiment_version == 1:
+        frame = xpy.stimuli.Canvas(
+            size=(2 * FRACTION_X + IMAGE_SIZE, IMAGE_SIZE),
+            colour=WHITE,
+        )
+        image_1 = xpy.stimuli.Picture(
+            trial["image_1"]["file"], position=(-FRACTION_X, 0)
+        )
+        image_2 = xpy.stimuli.Picture(
+            trial["image_2"]["file"], position=(FRACTION_X, 0)
+        )
+        image_1.plot(frame)
+        image_2.plot(frame)
+        frame.preload()
+        return [frame]
+
+    image_1 = xpy.stimuli.Picture(trial["image_1"]["file"])
+    image_2 = xpy.stimuli.Picture(trial["image_2"]["file"])
+    image_1.preload()
+    image_2.preload()
+    return [image_1, image_2]
