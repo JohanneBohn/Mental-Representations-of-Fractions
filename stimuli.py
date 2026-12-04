@@ -5,7 +5,15 @@ from collections import Counter
 from fractions import Fraction
 from itertools import combinations
 
-from config import CSV_FILE, DIFFERENT, EQUIVALENT, IDENTICAL
+from config import (
+    BLOCKS,
+    CSV_FILE,
+    DIFFERENT,
+    DIFFERENT_RESPONSE,
+    EQUIVALENT,
+    IDENTICAL,
+    SAME,
+)
 
 
 def load_fraction_images():
@@ -84,3 +92,69 @@ def balance_larger_fraction(trials, rng):
             trial["fraction_1"], trial["fraction_2"] = fraction_2, fraction_1
 
         trial["larger"] = larger_position
+
+
+def add_images(trials, images, rng):
+    """Assign the four visual versions equally often to both positions."""
+
+    number_per_version = len(trials) // 4
+    versions_1 = list(range(4)) * number_per_version
+    versions_2 = list(range(4)) * number_per_version
+    rng.shuffle(versions_1)
+    rng.shuffle(versions_2)
+
+    for trial, version_1, version_2 in zip(trials, versions_1, versions_2):
+        trial["image_1"] = images[trial["fraction_1"]][version_1]
+        trial["image_2"] = images[trial["fraction_2"]][version_2]
+
+
+def build_blocks(rng):
+    """Build the two blocks of 280 trials."""
+
+    images = load_fraction_images()
+    pair_pools = make_pair_pools(list(images))
+    blocks = []
+
+    for block_config in BLOCKS:
+        usage = Counter()
+        trials = []
+
+        # Equivalent pairs are selected first because their pool is smaller.
+        pair_type_order = [EQUIVALENT, IDENTICAL, DIFFERENT]
+
+        for pair_type in pair_type_order:
+            number = block_config["counts"][pair_type]
+            pairs = choose_balanced_pairs(
+                pair_pools[pair_type], number, usage, rng
+            )
+
+            correct_answer = (
+                SAME
+                if pair_type in block_config["same_types"]
+                else DIFFERENT_RESPONSE
+            )
+
+            for fraction_1, fraction_2 in pairs:
+                trials.append(
+                    {
+                        "pair_type": pair_type,
+                        "correct_answer": correct_answer,
+                        "fraction_1": fraction_1,
+                        "fraction_2": fraction_2,
+                        "larger": "equal",
+                    }
+                )
+
+        balance_larger_fraction(trials, rng)
+        rng.shuffle(trials)
+        add_images(trials, images, rng)
+
+        blocks.append(
+            {
+                "name": block_config["name"],
+                "instructions": block_config["instructions"],
+                "trials": trials,
+            }
+        )
+
+    return blocks
