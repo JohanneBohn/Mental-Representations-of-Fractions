@@ -1,0 +1,69 @@
+"""Run Experiment 1 or Experiment 2 with Expyriment."""
+
+import random
+
+import expyriment as xpy
+
+from config import (
+    BLACK,
+    BLANK_MS,
+    BREAK_TEXT,
+    DATA_VARIABLE_NAMES,
+    DEVELOP_MODE,
+    DIFFERENT_KEY,
+    END_TEXT,
+    EXPERIMENT_NAME,
+    EXPERIMENT_VERSION,
+    FIRST_FRACTION_MS,
+    FIXATION_MS,
+    ITI_MS,
+    MAX_RESPONSE_MS,
+    READY_TEXT,
+    SAME_KEY,
+    SECOND_BLANK_MS,
+    WHITE,
+)
+from stimuli import build_blocks, init_stimuli, make_trial_stimuli
+
+
+K_SAME = getattr(xpy.misc.constants, f"K_{SAME_KEY}")
+K_DIFFERENT = getattr(xpy.misc.constants, f"K_{DIFFERENT_KEY}")
+K_SPACE = xpy.misc.constants.K_SPACE
+
+
+def show_block_instructions(exp, block, block_number):
+    """Show the rule of the upcoming block and wait for SPACE."""
+
+    text = block["instructions"] + "\n\n" + READY_TEXT
+    if block_number == 2:
+        text = BREAK_TEXT + "\n\n" + text
+
+    screen = xpy.stimuli.TextScreen(
+        heading=f"Bloc {block_number}",
+        text=text,
+        text_colour=BLACK,
+        background_colour=WHITE,
+    )
+    screen.present()
+    exp.keyboard.wait(keys=[K_SPACE])
+
+
+def main():
+    if DEVELOP_MODE:
+        xpy.control.set_develop_mode(True)
+
+    exp = xpy.design.Experiment(
+        name=f"{EXPERIMENT_NAME} - Experiment {EXPERIMENT_VERSION}",
+        background_colour=WHITE,
+        foreground_colour=BLACK,
+    )
+    exp.data_variable_names = DATA_VARIABLE_NAMES
+    xpy.control.initialize(exp)
+
+    common_stimuli = init_stimuli(xpy)
+
+    xpy.control.start(skip_ready_screen=True)
+
+    # The participant number makes the randomization reproducible.
+    rng = random.Random(exp.subject)
+    blocks = build_blocks(rng)
