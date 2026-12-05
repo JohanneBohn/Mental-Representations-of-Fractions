@@ -48,6 +48,41 @@ def show_block_instructions(exp, block, block_number):
     exp.keyboard.wait(keys=[K_SPACE])
 
 
+def run_trial(exp, common_stimuli, trial):
+    """Present one trial and return the key and response time."""
+
+    # Loading happens before the timed sequence.
+    trial_stimuli = make_trial_stimuli(xpy, trial, EXPERIMENT_VERSION)
+
+    common_stimuli["fixation"].present()
+    exp.clock.wait(FIXATION_MS)
+
+    common_stimuli["blank"].present()
+    exp.clock.wait(BLANK_MS)
+
+    if EXPERIMENT_VERSION == 1:
+        trial_stimuli[0].present()
+    else:
+        trial_stimuli[0].present()
+        exp.clock.wait(FIRST_FRACTION_MS)
+        common_stimuli["blank"].present()
+        exp.clock.wait(SECOND_BLANK_MS)
+        trial_stimuli[1].present()
+
+    key, rt_ms = exp.keyboard.wait(
+        keys=[K_SAME, K_DIFFERENT],
+        duration=MAX_RESPONSE_MS,
+    )
+
+    for stimulus in trial_stimuli:
+        stimulus.unload()
+
+    common_stimuli["blank"].present()
+    exp.clock.wait(ITI_MS)
+
+    return key, rt_ms
+
+
 def main():
     if DEVELOP_MODE:
         xpy.control.set_develop_mode(True)
@@ -67,3 +102,9 @@ def main():
     # The participant number makes the randomization reproducible.
     rng = random.Random(exp.subject)
     blocks = build_blocks(rng)
+
+    for block_number, block in enumerate(blocks, start=1):
+        show_block_instructions(exp, block, block_number)
+
+        for trial_number, trial in enumerate(block["trials"], start=1):
+            key, rt_ms = run_trial(exp, common_stimuli, trial)
