@@ -4,6 +4,7 @@ import random
 
 import expyriment as xpy
 
+from blocks import build_blocks
 from config import (
     BLACK,
     BLANK_MS,
@@ -23,7 +24,7 @@ from config import (
     SECOND_BLANK_MS,
     WHITE,
 )
-from stimuli import build_blocks, init_stimuli, make_trial_stimuli
+from stimuli import init_stimuli, make_trial_stimuli
 
 
 K_SAME = getattr(xpy.misc.constants, f"K_{SAME_KEY}")
