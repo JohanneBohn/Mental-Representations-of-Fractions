@@ -45,6 +45,50 @@ BLOCKS = [
 ]
 
 
+# Timing in milliseconds
+FIXATION_MS = 300
+BLANK_MS = 200
+FIRST_FRACTION_MS = 200
+SECOND_BLANK_MS = 200
+MAX_RESPONSE_MS = 5000
+ITI_MS = 200
+
+
+# Display and responses
+WHITE = (255, 255, 255)
+BLACK = (0, 0, 0)
+FRACTION_X = 260
+
+SAME_KEY = "s"
+DIFFERENT_KEY = "d"
+
+READY_TEXT = (
+    "S = SAME     D = DIFFERENT\n\n"
+    "Appuyez sur ESPACE pour commencer."
+)
+BREAK_TEXT = "Vous pouvez faire une pause."
+END_TEXT = "L'experience est terminee. Merci pour votre participation."
+
+
+# Saved data
+DATA_VARIABLE_NAMES = [
+    "experiment",
+    "block",
+    "trial",
+    "pair_type",
+    "correct_answer",
+    "answer",
+    "accuracy",
+    "key",
+    "rt_ms",
+    "fraction_1",
+    "fraction_2",
+    "image_1",
+    "image_2",
+    "larger_position_or_order",
+]
+
+
 # Settings used by generate_fraction_images.py
 IMAGE_SIZE = 250
 DPI = 100
