@@ -150,3 +150,9 @@ def main():
             save_trial_data(
                 exp, block, trial, trial_number, key, rt_ms
             )
+
+    xpy.control.end(goodbye_text=END_TEXT, goodbye_delay=3000)
+
+
+if __name__ == "__main__":
+    main()

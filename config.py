@@ -3,17 +3,23 @@
 from pathlib import Path
 
 
+# ---------------------------------------------------------------------------
 # General settings
+# ---------------------------------------------------------------------------
+
 BASE_DIR = Path(__file__).resolve().parent
 IMAGE_DIR = BASE_DIR / "fraction_images"
 CSV_FILE = IMAGE_DIR / "fractions.csv"
 
 EXPERIMENT_NAME = "Mental Representations of Fractions"
-EXPERIMENT_VERSION = 1
-DEVELOP_MODE = False
+EXPERIMENT_VERSION = 1  # Change to 2 to run Experiment 2
+DEVELOP_MODE = False    # True opens Expyriment in a smaller test window
 
 
+# ---------------------------------------------------------------------------
 # Blocks
+# ---------------------------------------------------------------------------
+
 IDENTICAL = "identical"
 EQUIVALENT = "equivalent"
 DIFFERENT = "different"
@@ -45,19 +51,26 @@ BLOCKS = [
 ]
 
 
+# ---------------------------------------------------------------------------
 # Timing in milliseconds
+# ---------------------------------------------------------------------------
+
 FIXATION_MS = 300
 BLANK_MS = 200
-FIRST_FRACTION_MS = 200
-SECOND_BLANK_MS = 200
+FIRST_FRACTION_MS = 200   # Experiment 2 only
+SECOND_BLANK_MS = 200     # Experiment 2 only
 MAX_RESPONSE_MS = 5000
 ITI_MS = 200
 
 
+# ---------------------------------------------------------------------------
 # Display and responses
+# ---------------------------------------------------------------------------
+
 WHITE = (255, 255, 255)
 BLACK = (0, 0, 0)
 FRACTION_X = 260
+IMAGE_SIZE = 250
 
 SAME_KEY = "s"
 DIFFERENT_KEY = "d"
@@ -70,7 +83,10 @@ BREAK_TEXT = "Vous pouvez faire une pause."
 END_TEXT = "L'experience est terminee. Merci pour votre participation."
 
 
+# ---------------------------------------------------------------------------
 # Saved data
+# ---------------------------------------------------------------------------
+
 DATA_VARIABLE_NAMES = [
     "experiment",
     "block",
@@ -89,8 +105,10 @@ DATA_VARIABLE_NAMES = [
 ]
 
 
-# Settings used by generate_fraction_images.py
-IMAGE_SIZE = 250
+# ---------------------------------------------------------------------------
+# Settings kept for generate_fraction_images.py
+# ---------------------------------------------------------------------------
+
 DPI = 100
 BACKGROUND_COLOR = "#FFFFFF"
 FONT_COLOR = "#000000"
@@ -111,4 +129,5 @@ try:
         ),
     }
 except ModuleNotFoundError:
+    # Matplotlib is only necessary when regenerating the PNG files.
     FONTS = {}
