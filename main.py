@@ -84,6 +84,44 @@ def run_trial(exp, common_stimuli, trial):
     return key, rt_ms
 
 
+def save_trial_data(exp, block, trial, trial_number, key, rt_ms):
+    """Interpret the response and save one row of data."""
+
+    if key == K_SAME:
+        answer = "same"
+    elif key == K_DIFFERENT:
+        answer = "different"
+    else:
+        answer = "timeout"
+
+    larger = trial["larger"]
+    if EXPERIMENT_VERSION == 1:
+        larger = {"first": "left", "second": "right"}.get(larger, larger)
+
+    fraction_1 = f"{trial['fraction_1'][0]}/{trial['fraction_1'][1]}"
+    fraction_2 = f"{trial['fraction_2'][0]}/{trial['fraction_2'][1]}"
+
+    exp.data.add(
+        [
+            EXPERIMENT_VERSION,
+            block["name"],
+            trial_number,
+            trial["pair_type"],
+            trial["correct_answer"],
+            answer,
+            int(answer == trial["correct_answer"]),
+            key,
+            rt_ms,
+            fraction_1,
+            fraction_2,
+            trial["image_1"]["name"],
+            trial["image_2"]["name"],
+            larger,
+        ]
+    )
+    exp.data.save()
+
+
 def main():
     if DEVELOP_MODE:
         xpy.control.set_develop_mode(True)
@@ -109,3 +147,6 @@ def main():
 
         for trial_number, trial in enumerate(block["trials"], start=1):
             key, rt_ms = run_trial(exp, common_stimuli, trial)
+            save_trial_data(
+                exp, block, trial, trial_number, key, rt_ms
+            )
