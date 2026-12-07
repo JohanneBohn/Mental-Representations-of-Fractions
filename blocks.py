@@ -38,6 +38,11 @@ def make_pair_pools(fractions):
 def choose_balanced_pairs(possible_pairs, number, usage, rng):
     """Choose pairs while trying to reuse every fraction equally often."""
 
+    if number > len(possible_pairs):
+        raise ValueError(
+            f"not enough pairs: {number} asked, {len(possible_pairs)} available"
+        )
+
     possible_pairs = possible_pairs.copy()
     rng.shuffle(possible_pairs)
     chosen_pairs = []
