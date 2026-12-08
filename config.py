@@ -3,22 +3,18 @@
 from pathlib import Path
 
 
-# ---------------------------------------------------------------------------
 # General settings
-# ---------------------------------------------------------------------------
 
 BASE_DIR = Path(__file__).resolve().parent
 IMAGE_DIR = BASE_DIR / "fraction_images"
 CSV_FILE = IMAGE_DIR / "fractions.csv"
 
 EXPERIMENT_NAME = "Mental Representations of Fractions"
-EXPERIMENT_VERSION = 1  # Change to 2 to run Experiment 2
-DEVELOP_MODE = False    # True opens Expyriment in a smaller test window
+EXPERIMENT_VERSION = 1  # 2 = sequential version
+DEVELOP_MODE = False
 
 
-# ---------------------------------------------------------------------------
 # Blocks
-# ---------------------------------------------------------------------------
 
 IDENTICAL = "identical"
 EQUIVALENT = "equivalent"
@@ -51,9 +47,7 @@ BLOCKS = [
 ]
 
 
-# ---------------------------------------------------------------------------
 # Timing in milliseconds
-# ---------------------------------------------------------------------------
 
 FIXATION_MS = 300
 BLANK_MS = 200
@@ -63,9 +57,7 @@ MAX_RESPONSE_MS = 5000
 ITI_MS = 200
 
 
-# ---------------------------------------------------------------------------
 # Display and responses
-# ---------------------------------------------------------------------------
 
 WHITE = (255, 255, 255)
 BLACK = (0, 0, 0)
@@ -83,9 +75,7 @@ BREAK_TEXT = "Vous pouvez faire une pause."
 END_TEXT = "L'experience est terminee. Merci pour votre participation."
 
 
-# ---------------------------------------------------------------------------
 # Saved data
-# ---------------------------------------------------------------------------
 
 DATA_VARIABLE_NAMES = [
     "experiment",
@@ -105,9 +95,7 @@ DATA_VARIABLE_NAMES = [
 ]
 
 
-# ---------------------------------------------------------------------------
 # Settings kept for generate_fraction_images.py
-# ---------------------------------------------------------------------------
 
 DPI = 100
 BACKGROUND_COLOR = "#FFFFFF"
