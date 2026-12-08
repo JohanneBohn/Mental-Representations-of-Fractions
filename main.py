@@ -22,6 +22,7 @@ from config import (
     READY_TEXT,
     SAME_KEY,
     SECOND_BLANK_MS,
+    TEXT_GREY,
     WHITE,
 )
 from stimuli import init_stimuli, make_trial_stimuli
@@ -42,7 +43,7 @@ def show_block_instructions(exp, block, block_number):
     screen = xpy.stimuli.TextScreen(
         heading=f"Bloc {block_number}",
         text=text,
-        text_colour=BLACK,
+        text_colour=TEXT_GREY,
         background_colour=WHITE,
     )
     screen.present()
